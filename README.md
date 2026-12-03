@@ -81,7 +81,7 @@ tar -xf data\construction-ppe.zip -C data\cppe   # создайте папку d
 
 ### Веса модели
 
-Готовые веса (`checkpoint_best_total.pth`, 134 МБ) в git не входят: GitHub не принимает файлы больше 100 МБ. Их передают отдельно (релиз на GitHub или ссылка). Положите файл в `models/ppe-rfdetr/`, тогда обучать заново не нужно.
+Готовые веса (`checkpoint_best_total.pth`, 134 МБ) в git не входят: GitHub не принимает файлы больше 100 МБ. Их скачивают из релиза [model-v1](https://github.com/ilhammusaev29-rgb/Treagravision/releases/tag/model-v1) (прямая ссылка: https://github.com/ilhammusaev29-rgb/Treagravision/releases/download/model-v1/checkpoint_best_total.pth). Положите файл в `models/ppe-rfdetr/`, тогда обучать заново не нужно.
 
 ### Проверка модели на размеченных фото
 

@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Запуск только вручную (Actions → Run workflow): Pages для приватного
+# репозитория на бесплатном тарифе GitHub недоступен.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
