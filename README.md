@@ -128,7 +128,7 @@ tar -xf data\construction-ppe.zip -C data\cppe   # создайте папку d
 
 1. Создайте репозиторий и запушьте проект.
 2. В репозитории: Settings → Pages → Source: **GitHub Actions**.
-3. Workflow `.github/workflows/deploy.yml` соберёт и опубликует сайт при каждом пуше в `main`.
+3. Workflow `.github/workflows/deploy.yml` запускается вручную: Actions → Deploy to GitHub Pages → Run workflow. Для приватного репозитория Pages работает только на платном тарифе GitHub, иначе сделайте репозиторий публичным или используйте Vercel / Netlify / Cloudflare Pages (команда сборки `npm run build`, папка `dist`).
    Адрес будет `https://<пользователь>.github.io/<репозиторий>/`. Пути под него workflow настраивает сам через переменные `SITE` и `BASE`.
 
 Перед показом клиентам перепроверьте цены в `notes/prices.md`: они собраны 2 декабря 2026 и помечены на сайте как ориентировочные.
