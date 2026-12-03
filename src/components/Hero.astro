@@ -1,0 +1,82 @@
+---
+import { t, photo, photoConfig } from '../lib/data';
+import { icon } from '../lib/icon';
+const h = t.hero;
+const p = photo(photoConfig.hero);
+---
+<section class="hero dark" id="top">
+  <picture class="hero-photo">
+    <source media="(max-width: 760px)" srcset={p.srcSmall} />
+    <img src={p.src} alt={p.caption} width={p.width} height={p.height} fetchpriority="high" decoding="async" />
+  </picture>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="hero-in wrap">
+    <div class="copy" data-reveal>
+      <h1>{h.title}</h1>
+      <p class="lead">{h.lead}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={h.primary.href}>{h.primary.label}<span set:html={icon('arrow-down', 18)} /></a>
+        <a class="btn btn-ghost" href={h.secondary.href}>{h.secondary.label}</a>
+      </div>
+    </div>
+    <p class="note">{h.photoNote}</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-photo, .hero-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero-photo { z-index: -2; }
+  .hero-photo img { object-fit: cover; object-position: 68% 30%; }
+  /* затемнение только под текстом — тон внутри одного нейтрального */
+  .scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(21, 21, 21, 0.92) 0%, rgba(21, 21, 21, 0.78) 34%, rgba(21, 21, 21, 0.1) 62%, rgba(21, 21, 21, 0) 100%),
+      linear-gradient(0deg, rgba(21, 21, 21, 0.6) 0%, rgba(21, 21, 21, 0) 28%);
+  }
+  .hero-in {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: calc(var(--nav-h) + 48px);
+    padding-bottom: 96px;
+  }
+  .copy { max-width: 34rem; display: grid; gap: 24px; margin-top: -4vh; }
+  h1 { font-size: clamp(48px, 7vw, 88px); line-height: 1.02; letter-spacing: -0.01em; }
+  .lead { font-size: 20px; line-height: 1.5; color: var(--d-text); opacity: 0.92; max-width: 32rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .note {
+    position: absolute;
+    right: var(--pad);
+    bottom: 24px;
+    font-size: 13px;
+    color: var(--d-text-2);
+  }
+
+  @media (max-width: 760px) {
+    .hero { min-height: auto; flex-direction: column; }
+    .hero-photo { position: relative; inset: auto; height: 58svh; }
+    .hero-photo img { position: absolute; object-position: 72% 25%; }
+    .scrim { background: linear-gradient(0deg, var(--d-bg) 0%, rgba(21, 21, 21, 0) 22%); height: 58svh; }
+    .hero-in { padding-top: 8px; padding-bottom: 56px; }
+    .copy { margin-top: -48px; }
+    .lead { font-size: 18px; }
+    .note { position: static; margin-top: 24px; }
+    .actions .btn { flex: 1 1 100%; }
+  }
+</style>

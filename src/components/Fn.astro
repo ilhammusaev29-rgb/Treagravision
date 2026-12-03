@@ -1,0 +1,8 @@
+---
+// Сноска на источник: <Fn src={[2, 5]} />
+interface Props { src?: number[] }
+const { src = [] } = Astro.props;
+---
+{src.length > 0 && (
+  <sup class="fn">{src.map((n, i) => (<>{i > 0 && ','}<a href={`#src-${n}`} aria-label={`Источник ${n}`}>{n}</a></>))}</sup>
+)}

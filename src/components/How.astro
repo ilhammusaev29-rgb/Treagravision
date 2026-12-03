@@ -1,0 +1,140 @@
+---
+import { t, photo, photoConfig } from '../lib/data';
+import { icon } from '../lib/icon';
+import SectionHead from './SectionHead.astro';
+const h = t.how;
+const g = h.gallery;
+const photos = photoConfig.gallery.map(photo);
+---
+<section class="section dark" id="how">
+  <div class="wrap">
+    <SectionHead tag={h.tag} eyebrow={h.eyebrow} title={h.title} />
+
+    <ol class="steps">
+      {h.steps.map((s, i) => (
+        <li data-reveal style={`--d:${i * 50}ms`}>
+          <div class="step-top">
+            <span class="ico" set:html={icon(s.icon, 22)} />
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          </div>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="gallery-head" data-reveal>
+      <div>
+        <h3 class="g-title">{g.title}</h3>
+        <p class="g-text">{g.text}</p>
+      </div>
+      <ul class="legend">
+        {g.legend.map((l) => <li><i class={`sw ${l.kind}`} />{l.label}</li>)}
+      </ul>
+    </div>
+
+    <div class="gallery">
+      {photos.map((p) => (
+        <figure data-reveal>
+          <a href={p.src} target="_blank" rel="noopener" aria-label={`${p.caption}. ${g.openFull}`}>
+            <img
+              src={p.srcSmall}
+              srcset={`${p.srcSmall} 960w, ${p.src} ${p.width}w`}
+              sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 400px"
+              width={p.width}
+              height={p.height}
+              alt={p.caption}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <figcaption>
+            <span>{p.caption}</span>
+            <span class="credit">Фото: <a href={p.source} target="_blank" rel="noopener">{p.author}</a></span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="model-note" data-reveal>{g.modelNote}</p>
+  </div>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 96px;
+  }
+  .steps li {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 20px;
+    background: var(--d-card);
+    border: 1px solid var(--d-line);
+    border-radius: var(--r-card);
+    transition-delay: var(--d);
+  }
+  .step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .ico {
+    display: inline-flex;
+    width: 44px; height: 44px;
+    align-items: center; justify-content: center;
+    border-radius: var(--r-ctl);
+    background: var(--d-raised);
+    color: var(--d-text);
+  }
+  .num { font-size: 13px; font-weight: 600; color: var(--d-muted); font-variant-numeric: tabular-nums; }
+  .steps h3 { font-size: 20px; }
+  .steps p { font-size: 15px; line-height: 1.5; color: var(--d-text-2); }
+  /* стрелка-связка между шагами */
+  .steps li { position: relative; }
+  .steps li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 41px;
+    right: -9px;
+    width: 6px; height: 6px;
+    border-top: 1.5px solid var(--d-muted);
+    border-right: 1.5px solid var(--d-muted);
+    transform: rotate(45deg);
+  }
+
+  .gallery-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+  .g-title { font-size: 32px; margin-bottom: 8px; }
+  .g-text { color: var(--d-text-2); max-width: 38rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--d-text-2); }
+  .legend li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .sw { width: 16px; height: 12px; border: 2px solid; border-radius: 1px; }
+  .sw.ok { border-color: var(--det-ok); }
+  .sw.missing { border-color: var(--det-missing); }
+  .sw.unsure { border-color: var(--det-unsure); border-style: dashed; }
+
+  .gallery { columns: 3 320px; column-gap: 16px; }
+  figure { break-inside: avoid; margin: 0 0 16px; }
+  figure > a { display: block; border-radius: var(--r-card); overflow: hidden; background: var(--d-card); }
+  figure img { width: 100%; height: auto; transition: opacity var(--t-fast) var(--ease); }
+  figure > a:hover img { opacity: 0.9; }
+  figcaption { display: grid; gap: 2px; padding: 12px 4px 0; font-size: 15px; }
+  .credit { font-size: 13px; color: var(--d-muted); }
+  .credit a { color: var(--d-text-2); text-decoration: none; }
+  .credit a:hover { text-decoration: underline; }
+  .model-note { margin-top: 24px; font-size: 14px; color: var(--d-muted); max-width: 52rem; }
+
+  @media (max-width: 1080px) {
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps li:last-child { grid-column: 1 / -1; }
+    .steps li::after { display: none; }
+    .gallery-head { flex-direction: column; align-items: start; }
+  }
+  @media (max-width: 560px) {
+    .steps { grid-template-columns: 1fr; margin-bottom: 64px; }
+  }
+</style>

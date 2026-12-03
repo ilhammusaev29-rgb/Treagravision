@@ -1,0 +1,64 @@
+---
+import { t } from '../lib/data';
+import { icon } from '../lib/icon';
+import SectionHead from './SectionHead.astro';
+const s = t.industries;
+---
+<section class="section alt" id="industries">
+  <div class="wrap">
+    <SectionHead tag={s.tag} eyebrow={s.eyebrow} title={s.title} />
+    <ul class="list">
+      {s.items.map((it, i) => (
+        <li data-reveal style={`--d:${i * 50}ms`}>
+          <span class="ico" set:html={icon(it.icon, 22)} />
+          <div class="body">
+            <h3>{it.title}</h3>
+            <p>{it.text}</p>
+          </div>
+          <div class="clients">
+            <span class="label">{s.clientsLabel}</span>
+            <ul>{it.clients.map((c) => <li>{c}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .list { display: grid; gap: 12px; }
+  .list > li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 24px;
+    align-items: start;
+    padding: 24px;
+    background: var(--l-card);
+    border: 1px solid var(--l-line);
+    border-radius: var(--r-card);
+    transition-delay: var(--d);
+  }
+  .ico {
+    display: inline-flex;
+    width: 44px; height: 44px;
+    align-items: center; justify-content: center;
+    border-radius: var(--r-ctl);
+    background: var(--l-raised);
+  }
+  .body { display: grid; gap: 4px; }
+  .body p { color: var(--l-text-2); }
+  .clients { display: grid; gap: 8px; }
+  .label { font-size: 13px; font-weight: 600; color: var(--l-muted); }
+  .clients ul { display: flex; flex-wrap: wrap; gap: 8px; }
+  .clients li {
+    padding: 4px 10px;
+    border-radius: var(--r-sm);
+    background: var(--l-raised);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  @media (max-width: 760px) {
+    .list > li { grid-template-columns: 44px minmax(0, 1fr); }
+    .clients { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+import { t } from '../lib/data';
+import { icon } from '../lib/icon';
+import SectionHead from './SectionHead.astro';
+import Gate from './Gate.astro';
+const f = t.features;
+---
+<section class="section" id="features">
+  <div class="wrap">
+    <SectionHead tag={f.tag} eyebrow={f.eyebrow} title={f.title} />
+
+    <div class="gate dark" data-reveal>
+      <div class="gate-copy">
+        <span class="ico" set:html={icon('door-open', 22)} />
+        <h3>{f.gate.title}</h3>
+        <p>{f.gate.text}</p>
+      </div>
+      <Gate />
+    </div>
+
+    <ul class="cards">
+      {f.cards.map((c, i) => (
+        <li data-reveal style={`--d:${i * 50}ms`}>
+          <span class="ico" set:html={icon(c.icon, 22)} />
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .gate {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+    padding: 32px;
+    border-radius: var(--r-panel);
+    margin-bottom: 16px;
+  }
+  .gate-copy { display: grid; gap: 12px; }
+  .gate-copy h3 { font-size: 28px; }
+  .gate-copy p { color: var(--d-text-2); }
+  .gate .ico { background: var(--d-raised); color: var(--d-text); }
+
+  .ico {
+    display: inline-flex;
+    width: 44px; height: 44px;
+    align-items: center; justify-content: center;
+    border-radius: var(--r-ctl);
+    background: var(--l-raised);
+    color: var(--l-text);
+    margin-bottom: 8px;
+  }
+  .cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .cards li {
+    grid-column: span 2;
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 24px;
+    background: var(--l-card);
+    border: 1px solid var(--l-line);
+    border-radius: var(--r-card);
+    transition-delay: var(--d);
+  }
+  .cards li:nth-child(n + 4) { grid-column: span 3; }
+  .cards p { font-size: 16px; color: var(--l-text-2); }
+
+  @media (max-width: 1080px) {
+    .gate { grid-template-columns: 1fr; gap: 24px; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards li, .cards li:nth-child(n + 4) { grid-column: span 1; }
+    .cards li:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .gate { padding: 20px; }
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>

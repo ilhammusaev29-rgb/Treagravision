@@ -1,0 +1,98 @@
+---
+import { t } from '../lib/data';
+import { icon } from '../lib/icon';
+import SectionHead from './SectionHead.astro';
+import Todo from './Todo.astro';
+const e = t.equipment;
+---
+<section class="section alt" id="equipment">
+  <div class="wrap">
+    <SectionHead tag={e.tag} eyebrow={e.eyebrow} title={e.title} lead={e.priceNote} />
+    <ul class="grid">
+      {e.items.map((it, i) => (
+        <li class="card" data-reveal style={`--d:${(i % 3) * 50}ms`}>
+          <div class="top">
+            <span class="ico" set:html={icon(it.icon, 26)} />
+            <h3>{it.title}</h3>
+          </div>
+          <p class="price">{it.price}</p>
+          <dl>
+            <dt>{e.exampleLabel}</dt>
+            <dd>{it.model}</dd>
+            <dt>{e.gainLabel}</dt>
+            <dd>{it.gain}</dd>
+          </dl>
+          {it.todo && <Todo text={it.todo} />}
+        </li>
+      ))}
+      <li class="total dark" data-reveal>
+        <div class="sum">
+          <span class="label">{e.total.label}</span>
+          <p class="big">{e.total.price}</p>
+          <p class="alt-price">{e.total.alt}</p>
+          <p class="excluded">{e.total.excluded}. <Todo text={e.total.todo} /></p>
+        </div>
+        <div class="gives">
+          <span class="label">{e.total.listLabel}</span>
+          <ul>{e.total.list.map((x) => <li><i set:html={icon('check', 18)} />{x}</li>)}</ul>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    padding: 24px;
+    background: var(--l-card);
+    border: 1px solid var(--l-line);
+    border-radius: var(--r-card);
+    transition-delay: var(--d);
+  }
+  .top { display: flex; align-items: center; gap: 16px; }
+  .ico {
+    display: inline-flex;
+    width: 56px; height: 56px;
+    flex-shrink: 0;
+    align-items: center; justify-content: center;
+    border-radius: 10px;
+    background: var(--l-raised);
+  }
+  .top h3 { font-size: 21px; }
+  .price { font-family: var(--font-display); font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  dl { margin: 0; display: grid; gap: 2px; }
+  dt { font-size: 13px; font-weight: 600; color: var(--l-muted); }
+  dd { margin: 0 0 10px; font-size: 15px; color: var(--l-text-2); }
+  dd:last-child { margin-bottom: 0; }
+
+  .total {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 32px;
+    padding: 32px;
+    border-radius: var(--r-card);
+  }
+  .label { font-size: 14px; font-weight: 600; color: var(--d-muted); }
+  .sum { display: grid; align-content: start; gap: 8px; }
+  .big { white-space: nowrap; font-family: var(--font-display); font-size: clamp(36px, 3.8vw, 52px); line-height: 1.05; color: var(--d-text); font-variant-numeric: tabular-nums; }
+  .alt-price { color: var(--d-text); font-size: 17px; }
+  .excluded { margin-top: 12px; font-size: 14px; color: var(--d-text-2); }
+  .gives { display: grid; align-content: start; gap: 12px; }
+  .gives ul { display: grid; gap: 10px; }
+  .gives li { display: flex; gap: 10px; color: var(--d-text); font-size: 16px; }
+  .gives i { color: var(--accent); flex-shrink: 0; padding-top: 3px; }
+
+  @media (max-width: 1080px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .total { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .total { grid-template-columns: 1fr; padding: 24px; }
+  }
+</style>

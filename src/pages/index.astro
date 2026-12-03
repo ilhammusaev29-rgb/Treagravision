@@ -1,0 +1,97 @@
+---
+import '@fontsource/oswald/cyrillic-500.css';
+import '@fontsource/oswald/latin-500.css';
+import '@fontsource/nunito-sans/cyrillic-400.css';
+import '@fontsource/nunito-sans/latin-400.css';
+import '@fontsource/nunito-sans/cyrillic-600.css';
+import '@fontsource/nunito-sans/latin-600.css';
+import '@fontsource/nunito-sans/cyrillic-700.css';
+import '@fontsource/nunito-sans/latin-700.css';
+import '../styles/global.css';
+
+import { t, asset, photo, photoConfig } from '../lib/data';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Why from '../components/Why.astro';
+import How from '../components/How.astro';
+import Features from '../components/Features.astro';
+import Industries from '../components/Industries.astro';
+import Difference from '../components/Difference.astro';
+import Market from '../components/Market.astro';
+import Equipment from '../components/Equipment.astro';
+import Pilot from '../components/Pilot.astro';
+import Limits from '../components/Limits.astro';
+import Ask from '../components/Ask.astro';
+import Sources from '../components/Sources.astro';
+
+const hero = photo(photoConfig.hero);
+---
+<!doctype html>
+<html lang={t.meta.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="theme-color" content="#151515" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:image" content={hero.srcSmall} />
+    <link rel="icon" type="image/png" href={asset('logo.png')} />
+    <link rel="preload" as="image" href={hero.src} media="(min-width: 761px)" />
+    <link rel="preload" as="image" href={hero.srcSmall} media="(max-width: 760px)" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <Hero />
+      <Why />
+      <How />
+      <Features />
+      <Industries />
+      <Difference />
+      <Market />
+      <Equipment />
+      <Pilot />
+      <Limits />
+      <Ask />
+      <Sources />
+    </main>
+    <footer class="footer dark">
+      <div class="wrap foot-in">
+        <img src={asset('logo.png')} alt={t.nav.logoAlt} width="200" height="121" />
+        <p>{t.footer.text}</p>
+        <p class="muted">{t.footer.note}</p>
+      </div>
+    </footer>
+
+    <script>
+      const els = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('in');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('in'));
+      }
+    </script>
+
+    <style>
+      .footer { padding: 48px 0; }
+      .foot-in { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+      .foot-in img { width: 64px; height: auto; }
+      .foot-in p { font-size: 15px; }
+      .muted { color: var(--d-muted); margin-left: auto; }
+    </style>
+  </body>
+</html>

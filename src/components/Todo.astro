@@ -1,0 +1,5 @@
+---
+import { t } from '../lib/data';
+interface Props { text: string }
+---
+<span class="todo">[{t.todoPrefix}: {Astro.props.text}]</span>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.venv/
+data/
+models/
+__pycache__/
+
+# снимки людей из живого теста — личные данные, не публиковать
+notes/live/

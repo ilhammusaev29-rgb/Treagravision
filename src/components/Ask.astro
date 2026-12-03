@@ -1,0 +1,48 @@
+---
+import { t } from '../lib/data';
+import SectionHead from './SectionHead.astro';
+const a = t.ask;
+---
+<section class="section" id="ask">
+  <div class="wrap">
+    <SectionHead tag={a.tag} eyebrow={a.eyebrow} title={a.title} />
+    <ol class="grid">
+      {a.items.map((x, i) => (
+        <li data-reveal style={`--d:${i * 50}ms`}>
+          <span class="n">{i + 1}</span>
+          <div>
+            <h3>{x.title}</h3>
+            <p>{x.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  li {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 20px;
+    padding: 24px;
+    background: var(--l-card);
+    border: 1px solid var(--l-line);
+    border-radius: var(--r-card);
+    transition-delay: var(--d);
+  }
+  .n {
+    display: inline-flex;
+    width: 40px; height: 40px;
+    align-items: center; justify-content: center;
+    border: 1.5px solid var(--accent-ink);
+    border-radius: 2px;
+    color: var(--accent-ink);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  h3 { margin-bottom: 4px; }
+  p { color: var(--l-text-2); }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>

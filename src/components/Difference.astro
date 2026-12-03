@@ -1,0 +1,48 @@
+---
+import { t } from '../lib/data';
+import { icon } from '../lib/icon';
+import SectionHead from './SectionHead.astro';
+const d = t.difference;
+---
+<section class="section dark" id="difference">
+  <div class="wrap">
+    <SectionHead tag={d.tag} eyebrow={d.eyebrow} title={d.title} lead={d.text} />
+    <div class="table" role="table" data-reveal>
+      <div class="row head" role="row">
+        <span role="columnheader"></span>
+        <span role="columnheader">{d.colTypical}</span>
+        <span role="columnheader" class="ours-h">{d.colOurs}</span>
+      </div>
+      {d.rows.map((r) => (
+        <div class="row" role="row">
+          <span role="rowheader" class="topic">{r.topic}</span>
+          <span role="cell" class="typical">{r.typical}</span>
+          <span role="cell" class="ours"><i set:html={icon('check', 18)} />{r.ours}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .table { border-top: 1px solid var(--d-line); }
+  .row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 32px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--d-line);
+    align-items: start;
+  }
+  .head { padding: 12px 0; font-size: 14px; font-weight: 600; color: var(--d-muted); }
+  .head .ours-h { color: var(--d-text); }
+  .topic { font-size: 14px; font-weight: 600; color: var(--d-muted); padding-top: 3px; }
+  .typical { color: var(--d-text-2); }
+  .ours { display: flex; gap: 10px; font-size: 18px; color: var(--d-text); }
+  .ours i { color: var(--accent); flex-shrink: 0; padding-top: 4px; }
+  @media (max-width: 760px) {
+    .row { grid-template-columns: 1fr; gap: 6px; }
+    .head { display: none; }
+    .typical::before { content: 'Обычно: '; color: var(--d-muted); }
+  }
+</style>

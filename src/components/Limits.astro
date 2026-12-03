@@ -1,0 +1,43 @@
+---
+import { t, photo, photoConfig } from '../lib/data';
+import SectionHead from './SectionHead.astro';
+const l = t.limits;
+const p = photo(photoConfig.limitation);
+---
+<section class="section dark" id="limits">
+  <div class="wrap">
+    <SectionHead tag={l.tag} eyebrow={l.eyebrow} title={l.title} />
+    <div class="grid">
+      <ol class="items">
+        {l.items.map((x, i) => (
+          <li data-reveal><span class="n">{String(i + 1).padStart(2, '0')}</span><p>{x}</p></li>
+        ))}
+      </ol>
+      <figure data-reveal>
+        <a href={p.src} target="_blank" rel="noopener">
+          <img src={p.srcSmall} srcset={`${p.srcSmall} 960w, ${p.src} ${p.width}w`} sizes="(max-width: 900px) 100vw, 520px"
+               width={p.width} height={p.height} alt={p.caption} loading="lazy" decoding="async" />
+        </a>
+        <figcaption>
+          <span>{p.caption}</span>
+          <span class="credit">Фото: <a href={p.source} target="_blank" rel="noopener">{p.author}</a></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 64px; align-items: start; }
+  .items { border-top: 1px solid var(--d-line); }
+  .items li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--d-line); }
+  .n { font-size: 14px; font-weight: 600; color: var(--d-muted); font-variant-numeric: tabular-nums; padding-top: 3px; }
+  .items p { font-size: 18px; color: var(--d-text); }
+  figure { margin: 0; }
+  figure > a { display: block; border-radius: var(--r-card); overflow: hidden; }
+  img { width: 100%; height: auto; }
+  figcaption { display: grid; gap: 2px; padding-top: 12px; font-size: 15px; }
+  .credit { font-size: 13px; color: var(--d-muted); }
+  .credit a { color: var(--d-text-2); text-decoration: none; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; gap: 40px; } }
+</style>

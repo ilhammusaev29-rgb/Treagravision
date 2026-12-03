@@ -1,0 +1,13 @@
+{
+  "_readme": "Какое фото в каком блоке. Имя — файл из images/raw без расширения. Подписи к фото — в src/content/ru.json (photoCaptions). После замены фото запустите scripts/annotate.py.",
+  "hero": "us-BG6YySKVXL0",
+  "gallery": [
+    "px-8487408",
+    "px-4487382",
+    "px-32845680",
+    "us-uVPIITP1sLQ",
+    "px-11139140",
+    "us-2nFyTJ8TqUo"
+  ],
+  "limitation": "px-4483944"
+}

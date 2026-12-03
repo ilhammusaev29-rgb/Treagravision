@@ -1,0 +1,52 @@
+---
+import { t, usedPhotos } from '../lib/data';
+import SectionHead from './SectionHead.astro';
+const s = t.sources;
+const photos = usedPhotos();
+---
+<section class="section alt" id="sources">
+  <div class="wrap">
+    <SectionHead tag={s.tag} eyebrow={s.eyebrow} title={s.title} />
+    <div class="cols">
+      <div>
+        <h3>{s.factsLabel}</h3>
+        <ol class="src">
+          {s.list.map((x) => (
+            <li id={`src-${x.id}`}><span class="n">{x.id}</span><a href={x.url} target="_blank" rel="noopener">{x.title}</a></li>
+          ))}
+        </ol>
+      </div>
+      <div class="side">
+        <div>
+          <h3>{s.photosLabel}</h3>
+          <ul class="plain">
+            {photos.map((p) => (
+              <li>
+                <a href={p.source} target="_blank" rel="noopener">{p.caption}</a> — <a href={p.authorUrl} target="_blank" rel="noopener">{p.author}</a>, {s.photoLicense} <a href={p.licenseUrl} target="_blank" rel="noopener">{p.license}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3>{s.modelLabel}</h3>
+          <ul class="plain">
+            {s.model.map((m) => <li><a href={m.url} target="_blank" rel="noopener">{m.text}</a></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+  h3 { font-size: 20px; margin-bottom: 16px; }
+  .side { display: grid; gap: 40px; align-content: start; }
+  .src li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; padding: 6px 8px; margin: 0 -8px; font-size: 15px; border-radius: 4px; scroll-margin-top: calc(var(--nav-h) + 32px); }
+  .src li:target { background: #fff3cf; }
+  .n { color: var(--accent-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  a { color: var(--l-text); text-decoration-color: rgba(21, 21, 21, 0.25); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  a:hover { text-decoration-color: currentColor; }
+  .plain { display: grid; gap: 10px; font-size: 15px; color: var(--l-text-2); }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr; gap: 48px; } }
+</style>

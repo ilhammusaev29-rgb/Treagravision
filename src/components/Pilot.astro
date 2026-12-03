@@ -1,0 +1,55 @@
+---
+import { t } from '../lib/data';
+import SectionHead from './SectionHead.astro';
+import Todo from './Todo.astro';
+const p = t.pilot;
+---
+<section class="section" id="pilot">
+  <div class="wrap">
+    <SectionHead tag={p.tag} eyebrow={p.eyebrow} title={p.title} />
+    <ol class="line">
+      {p.steps.map((s, i) => (
+        <li class={i === 2 ? 'key' : undefined} data-reveal style={`--d:${i * 50}ms`}>
+          <span class="node">{i + 1}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="todo-row" data-reveal><Todo text={p.todo} /></p>
+  </div>
+</section>
+
+<style>
+  .line { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+  .line::before {
+    content: '';
+    position: absolute;
+    top: 19px; left: 20px; right: 20px;
+    height: 1.5px;
+    background: rgba(21, 21, 21, 0.14);
+  }
+  .line li { position: relative; display: grid; align-content: start; gap: 8px; transition-delay: var(--d); }
+  .node {
+    display: inline-flex;
+    width: 40px; height: 40px;
+    align-items: center; justify-content: center;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: var(--l-bg);
+    border: 1.5px solid rgba(21, 21, 21, 0.25);
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .key .node { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; }
+  h3 { font-size: 20px; }
+  .line p { font-size: 15px; color: var(--l-text-2); }
+  .todo-row { margin-top: 32px; }
+  @media (max-width: 900px) {
+    .line { grid-template-columns: 1fr; gap: 0; }
+    .line::before { top: 20px; bottom: 20px; left: 19px; right: auto; width: 1.5px; height: auto; }
+    .line li { grid-template-columns: 40px minmax(0, 1fr); column-gap: 20px; row-gap: 4px; padding-bottom: 28px; }
+    .node { grid-row: span 2; margin: 0; }
+  }
+</style>

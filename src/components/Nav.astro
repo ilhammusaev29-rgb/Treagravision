@@ -1,0 +1,128 @@
+---
+import { t, asset } from '../lib/data';
+import { icon } from '../lib/icon';
+const n = t.nav;
+---
+<nav class="nav" id="nav" aria-label="Разделы">
+  <div class="nav-in wrap">
+    <a class="brand" href="#top">
+      <img src={asset('logo.png')} alt={n.logoAlt} width="200" height="121" />
+      <span>{n.product}</span>
+    </a>
+    <ul class="links" id="nav-links">
+      {n.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+    <a class="btn btn-primary nav-cta" href={n.cta.href}>{n.cta.label}</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links">
+      <span class="i-open" set:html={icon('menu', 20)} />
+      <span class="i-close" set:html={icon('x', 20)} />
+      <span class="sr-only">{n.menu}</span>
+    </button>
+  </div>
+</nav>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--nav-h);
+    color: var(--d-text);
+    transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  .nav.solid { background: rgba(21, 21, 21, 0.94); border-color: var(--d-line); backdrop-filter: saturate(1.2) blur(8px); }
+  .nav-in { height: 100%; display: flex; align-items: center; gap: 32px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+  .brand img { width: 52px; height: auto; }
+  .brand span { font-family: var(--font-display); font-size: 18px; font-weight: 500; letter-spacing: 0.01em; }
+  .links { display: flex; gap: 4px; margin-left: auto; }
+  .links a {
+    display: block;
+    padding: 6px 10px;
+    border-radius: var(--r-sm);
+    font-size: 14px;
+    color: var(--d-text-2);
+    text-decoration: none;
+    transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+  }
+  .links a:hover { color: var(--d-text); background: rgba(237, 237, 237, 0.06); }
+  .links a.current { color: var(--d-text); }
+  .nav-cta { height: 36px; padding: 0 16px; font-size: 14px; }
+  .menu-btn {
+    display: none;
+    margin-left: auto;
+    width: 40px; height: 40px;
+    align-items: center; justify-content: center;
+    border: 1px solid var(--d-line);
+    border-radius: var(--r-ctl);
+    background: transparent;
+    color: var(--d-text);
+    cursor: pointer;
+  }
+  .i-close { display: none; }
+
+  @media (max-width: 1080px) {
+    .nav-cta { display: none; }
+  }
+  @media (max-width: 900px) {
+    .menu-btn { display: inline-flex; }
+    .links {
+      position: absolute;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      flex-direction: column;
+      gap: 0;
+      padding: 8px var(--pad) 16px;
+      background: var(--d-bg);
+      border-bottom: 1px solid var(--d-line);
+      opacity: 0;
+      transform: translateY(-6px);
+      pointer-events: none;
+      transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+    }
+    .links a { padding: 10px 0; font-size: 16px; }
+    .nav.open { background: var(--d-bg); }
+    .nav.open .links { opacity: 1; transform: none; pointer-events: auto; }
+    .nav.open .i-open { display: none; }
+    .nav.open .i-close { display: block; }
+  }
+</style>
+
+<script>
+  const nav = document.getElementById('nav')!;
+  const btn = nav.querySelector<HTMLButtonElement>('.menu-btn')!;
+  const onScroll = () => nav.classList.toggle('solid', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  nav.querySelectorAll('.links a').forEach((a) =>
+    a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }),
+  );
+
+  // подсветка текущего раздела
+  const links = [...nav.querySelectorAll<HTMLAnchorElement>('.links a')];
+  const map = new Map(links.map((a) => [a.getAttribute('href')!.slice(1), a]));
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          links.forEach((a) => a.classList.remove('current'));
+          map.get(e.target.id)?.classList.add('current');
+        }
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  map.forEach((_, id) => {
+    const el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
+</script>

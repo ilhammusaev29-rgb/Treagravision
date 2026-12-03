@@ -1,0 +1,138 @@
+---
+// Схема «СИЗ-шлюз на входе в смену»: две сцены — проход открыт / проход закрыт.
+import { t } from '../lib/data';
+const g = t.features.gate;
+const scenes = [
+  { key: 'ok', s: g.ok, helmet: true },
+  { key: 'stop', s: g.stop, helmet: false },
+] as const;
+---
+<div class="gate-scenes">
+  {scenes.map(({ key, s, helmet }) => (
+    <figure class={`scene ${key}`}>
+      <svg viewBox="0 0 520 340" role="img" aria-label={`${s.screen1}. ${s.screen2}`}>
+        <!-- пол -->
+        <line x1="16" y1="302" x2="504" y2="302" class="floor" />
+
+        <!-- камера на стойке, на уровне головы -->
+        <line x1="62" y1="302" x2="62" y2="130" class="pole" />
+        <polygon points="104,118 214,74 214,180" class="cone" />
+        <g transform="rotate(8 80 118)">
+          <rect x="48" y="106" width="50" height="24" rx="5" class="cam" />
+          <rect x="96" y="111" width="10" height="14" rx="2" class="cam" />
+          <circle cx="58" cy="118" r="3" class="cam-led" />
+        </g>
+        <text x="22" y="58" class="label"><tspan x="22">{g.camera.split(' ').slice(0, 3).join(' ')}</tspan><tspan x="22" dy="16">{g.camera.split(' ').slice(3).join(' ')}</tspan></text>
+
+        <!-- человек -->
+        <g class="person">
+          <rect x="216" y="212" width="15" height="88" rx="6" class="legs" />
+          <rect x="235" y="212" width="15" height="88" rx="6" class="legs" />
+          <rect x="207" y="140" width="52" height="80" rx="12" class="vest" />
+          <rect x="207" y="168" width="52" height="6" class="stripe" />
+          <rect x="207" y="190" width="52" height="6" class="stripe" />
+          <rect x="193" y="146" width="14" height="62" rx="7" class="arm" />
+          <rect x="259" y="146" width="14" height="62" rx="7" class="arm" />
+          <rect x="226" y="126" width="14" height="16" class="neck" />
+          <circle cx="233" cy="112" r="18" class="head" />
+          {helmet && (
+            <g class="helmet">
+              <path d="M212 108 Q213 82 233 80 Q253 82 254 108 Z" />
+              <rect x="207" y="104" width="52" height="7" rx="3.5" />
+            </g>
+          )}
+          <!-- рамка детекции головы -->
+          <rect x="201" y="74" width="64" height="62" class="det" />
+          <rect x="201" y="50" width={helmet ? 64 : 96} height="24" class="det-chip" />
+          <text x="208" y="67" class="det-text">{s.box}</text>
+        </g>
+
+        <!-- турникет-трипод -->
+        <rect x="300" y="196" width="34" height="106" rx="4" class="stand" />
+        <circle cx="317" cy="214" r="7" class="hub" />
+        {helmet ? (
+          <g class="arms">
+            <line x1="317" y1="214" x2="317" y2="262" />
+            <line x1="317" y1="214" x2="353" y2="190" />
+            <line x1="317" y1="214" x2="281" y2="190" class="ghost" />
+          </g>
+        ) : (
+          <g class="arms">
+            <line x1="317" y1="214" x2="268" y2="214" class="bar" />
+            <line x1="317" y1="214" x2="342" y2="254" />
+            <line x1="317" y1="214" x2="342" y2="174" />
+          </g>
+        )}
+
+        <!-- экран -->
+        <line x1="440" y1="302" x2="440" y2="172" class="pole" />
+        <rect x="344" y="52" width="172" height="120" rx="10" class="screen" />
+        <circle cx="370" cy="82" r="11" class="status" />
+        {helmet ? (
+          <path d="M364.5 82 l4 4 l7 -8" class="status-mark" />
+        ) : (
+          <path d="M365 77 l10 10 M375 77 l-10 10" class="status-mark" />
+        )}
+        <text x="359" y="126" class="s1">{s.screen1}</text>
+        <text x="359" y="152" class="s2">{s.screen2}</text>
+      </svg>
+      <figcaption><i class="dot" />{s.caption}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .gate-scenes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .scene {
+    margin: 0;
+    padding: 20px 20px 16px;
+    background: var(--d-bg);
+    border: 1px solid var(--d-line);
+    border-radius: var(--r-card);
+  }
+  svg { width: 100%; height: auto; overflow: visible; }
+  figcaption { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 15px; color: var(--d-text-2); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .ok .dot { background: var(--det-ok); }
+  .stop .dot { background: var(--det-missing); }
+
+  .floor { stroke: rgba(237, 237, 237, 0.16); stroke-width: 1.5; }
+  .pole { stroke: #4a4a4c; stroke-width: 5; stroke-linecap: round; }
+  .cone { fill: rgba(237, 237, 237, 0.05); }
+  .cam { fill: #d8d9dc; }
+  .cam-led { fill: var(--accent); }
+  .label { fill: var(--d-muted); font: 600 13px var(--font-body); }
+
+  .legs { fill: #2f3440; }
+  .vest { fill: #e8642a; }
+  .stripe { fill: #e7e2d6; }
+  .arm { fill: #3a4050; }
+  .neck, .head { fill: #c99a7a; }
+  .helmet { fill: #f2c230; }
+
+  .det { fill: none; stroke-width: 2.5; }
+  .det-text { fill: #fff; font: 700 14px var(--font-body); }
+  .ok .det { stroke: var(--det-ok); }
+  .ok .det-chip { fill: var(--det-ok); }
+  .stop .det { stroke: var(--det-missing); }
+  .stop .det-chip { fill: var(--det-missing); }
+
+  .stand { fill: #3b3b3e; }
+  .hub { fill: #b9bcc2; }
+  .arms line { stroke: #b9bcc2; stroke-width: 5; stroke-linecap: round; }
+  .arms .ghost { stroke: rgba(185, 188, 194, 0.25); stroke-dasharray: 4 5; }
+  .stop .arms .bar { stroke: #d8d9dc; }
+
+  .screen { fill: #0d0d0e; stroke: rgba(237, 237, 237, 0.14); }
+  .status-mark { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ok .status { fill: var(--det-ok); }
+  .stop .status { fill: var(--det-missing); }
+  .s1 { fill: #f2f2f2; font: 700 17px var(--font-body); }
+  .s2 { font: 700 15px var(--font-body); }
+  .ok .s2 { fill: #5fd08f; }
+  .stop .s2 { fill: #ff7a96; }
+
+  @media (max-width: 760px) {
+    .gate-scenes { grid-template-columns: 1fr; }
+  }
+</style>

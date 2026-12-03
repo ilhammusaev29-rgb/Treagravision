@@ -1,0 +1,61 @@
+---
+import { t } from '../lib/data';
+import SectionHead from './SectionHead.astro';
+import Fn from './Fn.astro';
+const w = t.why;
+---
+<section class="section" id="why">
+  <div class="wrap">
+    <SectionHead tag={w.tag} eyebrow={w.eyebrow} title={w.title} />
+    <div class="grid">
+      <ol class="facts">
+        {w.facts.map((f) => (
+          <li data-reveal>
+            <span class="when">{f.when}</span>
+            <p>{f.text}<Fn src={f.src} /></p>
+          </li>
+        ))}
+      </ol>
+      <aside class="clients" data-reveal>
+        <span class="label">{w.clients.label}<Fn src={w.clients.src} /></span>
+        <p class="names">{w.clients.text}</p>
+        <p class="note">{w.clients.note}</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 64px; align-items: start; }
+  .facts { border-top: 1px solid var(--l-line); }
+  .facts li {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--l-line);
+  }
+  .when { font-size: 14px; font-weight: 600; color: var(--l-muted); font-variant-numeric: tabular-nums; padding-top: 3px; }
+  .facts p { font-size: 18px; line-height: 1.5; }
+  .clients {
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+    display: grid;
+    gap: 12px;
+    padding: 24px;
+    background: var(--l-card);
+    border: 1px solid var(--l-line);
+    border-radius: var(--r-card);
+  }
+  .label { font-size: 14px; font-weight: 600; color: var(--l-muted); }
+  .names { font-family: var(--font-display); font-size: 22px; line-height: 1.35; }
+  .note { font-size: 15px; color: var(--l-text-2); }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; gap: 40px; }
+    .clients { position: static; }
+  }
+  @media (max-width: 560px) {
+    .facts li { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
